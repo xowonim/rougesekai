@@ -1,4 +1,4 @@
-/* 44차 수정: 자렜 스킬 개편 (풀화살 · 구속넍쿨 · 흡수) */
+/* 44차 수정: 자렐 스킬 개편 (풀화살 · 구속넝쿨 · 흡수) */
 (function(){
 const S44=f=>(run&&run.dbl)?(f.pos||f.side):f.side;
 const evx=(ev,t,f,v,o)=>{o=o||{};ev.push({t,s:snap(),raw:true,pop:v!==undefined?{side:S44(f),v,cls:o.cls||'tx'}:undefined,fx:o.fx?{side:S44(f),...o.fx}:undefined,sfx:o.sfx,d:o.d})};
@@ -9,8 +9,8 @@ const total=()=>fieldList().filter(f=>f&&f.hp>0).reduce((s,f)=>s+(f.dis||0),0);
 /* ---------- 스킬 데이터 ---------- */
 const J=CHM.jarrel||CHM.jarel;
 J.sk=[
- A('풀화살','오덕으로 이루어진 풀과 화살을 쎩다. 2~5회 연속으로 공격한다. 火 · 木에게는 약하고 水에게는 강하다.',25,{acc:95,sc:'범위',multi:[2,5],tm:{'火':.5,'木':.5,'水':2},kn:'범위 공격'}),
- A('구속넍쿨','넍쿨로 상대를 구속한다. 5턴간 지속 피해를 입히고, 5턴간 상대가 마지막으로 쓴 기술을 봉인한다.',35,{acc:80,dotN:[5,5],bind:1,bind5:1,kn:'단일 공격'}),
+ A('풀화살','오덕으로 이루어진 풀과 화살을 쏜다. 2~5회 연속으로 공격한다. 火 · 木에게는 약하고 水에게는 강하다.',25,{acc:95,sc:'범위',multi:[2,5],tm:{'火':.5,'木':.5,'水':2},kn:'범위 공격'}),
+ A('구속넝쿨','넝쿨로 상대를 구속한다. 5턴간 지속 피해를 입히고, 5턴간 상대가 마지막으로 쓴 기술을 봉인한다.',35,{acc:80,dotN:[5,5],bind:1,bind5:1,kn:'단일 공격'}),
  A('흡수','필드의 모든 부조화를 흡수한 뒤, 흡수한 부조화 × 3의 위력으로 공격한다. MP 대신 부조화를 소모하며, 필드에 부조화가 없으면 쓸 수 없다.',0,{acc:100,sc:'범위',absorbDis:1,kn:'자기 변화'})];
 if(typeof PROF!=='undefined'&&PROF.jarel&&!PROF.jarrel)PROF.jarrel=PROF.jarel;
 
@@ -36,7 +36,7 @@ perform=function(a,d,idx,ev){
     ev.splice(n0+ci+1,0,{t:`${josa(a.ch.name,'은/는')} 필드의 부조화를 모두 흡수했다. (${t}%)`,s:mine[ci].s,raw:true,pop:{side:S44(a),v:'흡수 '+t+'%',cls:'tx'},fx:{side:S44(a),k:'down',c:'#8a6fb8'},sfx:'down',d:700})}}
   return}
  _perf44(a,d,idx,ev);
- /* 구속넍쿨: 봉인이 5턴 동안 유지된다 */
+ /* 구속넝쿨: 봉인이 5턴 동안 유지된다 */
  if(sk&&sk.bind5&&d&&d.hp>0&&d.seal!==null&&d.seal!==undefined&&d.sealAge===0)d.sealFix=5};
 const _mc44=mpCost;
 mpCost=function(s,i){
