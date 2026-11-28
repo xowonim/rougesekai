@@ -261,7 +261,15 @@ winBattle=function(){
   run.phase='fleeing';
   dlgShow([{html:`앗, ${dlgName(run.fleeName||'하티','ly')}가 도망쳤다!`}],()=>{run.wave++;nextBattle()});
   return}
- return _wb45.apply(this,arguments)};
+ run.inWin45=true;
+ try{return _wb45.apply(this,arguments)}finally{
+  run.inWin45=false;
+  if(Array.isArray(run.exp))run.exp=run.exp.filter(x=>run.party[x.i]&&run.party[x.i].hp>0)}};
+/* 전투불능 캐릭터는 대기열에 있어도 경험치를 받지 못한다 */
+const _ax45=addExp;
+addExp=function(id,amt){
+ if(run&&run.inWin45){const f=(run.party||[]).find(x=>x.ch.id===id);if(f&&f.hp<=0)return}
+ return _ax45(id,amt)};
 
 /* ---------- 집행당할 자렐: 2대1 전투 ---------- */
 const _db45=drawBattle;
