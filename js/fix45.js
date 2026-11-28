@@ -81,6 +81,26 @@ function applyJel(d,ev){
 /* ---------- 행동 ---------- */
 const STAT=['dot','psn','conf','confAge','shock','shockT','stun','seal','sealAge','sealFix','love','loveAge','d','dT','frz','frzAge','ice','petri','petriAge','petriSlow','sloth','slothAge','rage','rageAge','slowStk','slowT','curseT','jel','jelC','jelA'];
 const STXT=/중독되었다|감전되었다|혼란에 빠졌다|기절했다|지속 피해를 입는다|빙결|돌로|봉인되었다|싸울 마음을 잃었다|공격력 하락|공방 하락|방어력 하락|나태|분노|질투에 사로잡혔다/;
+/* ---------- 연속 공격: 도중에 쓰러진 상대가 부활하면 남은 횟수를 이어서 소모한다 ---------- */
+const _perfM=perform;
+perform=function(a,d,idx,ev){
+ const sk=idx<0?BASIC:a.ch.sk[idx];
+ if(!(sk&&sk.t==='a'&&sk.multi&&d&&d!==a&&a.hp>0&&!run.revRun))return _perfM(a,d,idx,ev);
+ const om=sk.multi,H=om[0]+Math.floor(Math.random()*(om[1]-om[0]+1));
+ const n0=ev.length,rev0=d.sgRev;
+ sk.multi=[H,H];
+ try{_perfM(a,d,idx,ev)}finally{sk.multi=om}
+ const landed=ev.slice(n0).filter(e=>typeof e.t==='string'&&(e.t.startsWith(`${d.ch.name}에게 `)||e.t.includes('싸울 마음이 없다'))).length;
+ if(!rev0&&d.sgRev&&d.hp>0&&a.hp>0&&landed>0&&landed<H){
+  const rem=H-landed,mp1=a.mp,k=ev.length,oa=sk.acc,had=Object.prototype.hasOwnProperty.call(sk,'acc');
+  sk.multi=[rem,rem];sk.acc=100;run.revRun=true;
+  try{_perfM(a,d,idx,ev)}finally{
+   sk.multi=om;run.revRun=false;
+   if(had)sk.acc=oa;else delete sk.acc}
+  a.mp=mp1;
+  for(let i=ev.length-1;i>=k;i--){const e=ev[i];
+   if(e.act||e.t===`${a.ch.name}의 ${sk.n}`)ev.splice(i,1)}}};
+
 let MC=null;
 const _perf45=perform;
 function castOnly(a,d,idx,ev,sk){
