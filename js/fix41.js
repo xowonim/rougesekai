@@ -22,6 +22,6 @@ paintMenu=function(){
    run.trnW=run.wave;
    if(run.trnR&&run.region&&run.region!==run.trnR)dissolve();
    run.trnR=run.region}
-  if(run&&run.phase==='menu'){const g=document.getElementById('screen');if(g&&!document.getElementById('trn'))last=g.innerHTML}
+  if(run&&(run.phase==='menu'||run.phase==='reward')){const g=document.getElementById('screen');if(g&&!document.getElementById('trn'))last=g.innerHTML}
  }catch(e){}};
 })();
