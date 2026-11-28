@@ -8,7 +8,7 @@ CHM.ruihu=CHM.luihu;
 /* 혼돈: 이미지·저장 ID를 chaos로 변경 (예전 ID honton은 별칭으로 유지) */
 (function(){const c=CHM.honton;if(!c)return;c.id='chaos';CHM.chaos=c;
  MAPS.forEach(m=>{m.pool=m.pool.map(x=>x==='honton'?'chaos':x);if(m.boss==='honton')m.boss='chaos'})})();
-/* 자렜: 이미지·저장 ID를 jarrel로 변경 (예전 ID jarel은 별칭으로 유지) */
+/* 자렐: 이미지·저장 ID를 jarrel로 변경 (예전 ID jarel은 별칭으로 유지) */
 (function(){const c=CHM.jarel;if(!c)return;c.id='jarrel';CHM.jarrel=c;
  MAPS.forEach(m=>{m.pool=m.pool.map(x=>x==='jarel'?'jarrel':x);if(m.boss==='jarel')m.boss='jarrel'})})();
 (function(){const KEY='kamisekai_rogue_v2',ALIAS={luihu:'ruihu',honton:'chaos',merhen:'marchen',anak:'anax',hwanhui:'hwanhee',jeong:'jung',ganghyeon:'hyun',seungah:'seunga',taote:'taotie',hana:'hannah',jarel:'jarrel'};
