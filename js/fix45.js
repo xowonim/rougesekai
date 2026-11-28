@@ -23,13 +23,13 @@ CHM.jourmungandr.sk=[
  W('질투','상대에게 질투를 부여한다.',0,{acc:90,jel:1,mp:12,kn:'상대 변화'}),
  A('소멸','검게 변한 손으로 닿은 것을 가루로 만든다. 2회 연속으로 공격하고, 준 피해의 50%를 흡수한다.',100,{acc:60,multi:[2,2],dr:50,mp:20,kn:'단일 연속 공격'})];
 CHM.hatiyermo.sk=[
- A('콜로리스','빛의 파동으로 연달아 공격한다. 2~5회 연속으로 공격하고, 공격 횟수당 자신의 부조화가 4%씩 줄어든다.',15,{acc:90,multi:[2,5],disCutSelf:4,kn:'단일 연속 공격'}),
+ A('콜로리스','빛의 파동으로 연달아 공격한다. 2~5회 연속으로 공격하고, 공격 횟수당 피격 대상의 부조화가 4%씩 줄어든다.',15,{acc:90,multi:[2,5],disCut:4,kn:'단일 연속 공격'}),
  A('일루미나티','어둠 속의 눈이 연달아 공격한다. 2~5회 연속으로 공격하고, 공격 횟수당 상대에게 부조화 4%씩과 낙인 1개를 새긴다.',15,{acc:90,multi:[2,5],disHit:4,brand:1,mp:8,kn:'단일 연속 공격'}),
  Z('36계 줄행랑!','있는 힘껏 도망친다. 성공하면 보상 없이 곧바로 다음 전투 스테이지로 넘어간다.',{acc:50,flee:1,mp:16,kn:'자기 변화'})];
 CHM.kuroaka.sk=[
  A('반짝이는 보석','마법이 부여된 보석을 투척한다. 2~5회 연속으로 공격한다.',30,{acc:95,multi:[2,5],mp:6,kn:'단일 연속 공격'}),
  A('소멸','검게 변한 손으로 닿은 것을 가루로 만든다. MP 대신 HP를 소모하며, 2회 연속으로 공격하고 준 피해의 50%를 흡수한다.',100,{acc:90,multi:[2,2],dr:50,hpPct:14,mp:0,kn:'단일 연속 공격'}),
- Z('둔갑','선택한 상대의 모습과 스킬로 3턴간 둔갑한다. 스테이지가 시작되고 7턴 뒤부터 쓸 수 있고, 한 번 쓰면 7턴 뒤에 다시 쓸 수 있다.',{mp:20,morph:1,kn:'자기 변화'})];
+ Z('둔갑','필드 위의 캐릭터 한 명을 골라 그 모습과 스킬로 3턴간 둔갑한다. 스테이지가 시작되고 7턴 뒤부터 쓸 수 있고, 한 번 쓰면 7턴 뒤에 다시 쓸 수 있다.',{mp:20,morph:1,kn:'자기 변화'})];
 CHM.yermohero={id:'yermohero',name:'집행당할 자렐',el:'土',star:6,race:'예르모족?',role:'t',sk:[
  A('뒤틀린 화살','뒤틀린 화살을 쏜다. 2~5회 연속으로 공격하고, 공격 횟수당 부조화 4%씩과 낙인 1개를 새긴다.',35,{acc:90,sc:'범위',multi:[2,5],disHit:4,brand:1,mp:0,kn:'범위 공격'}),
  A('흡수','필드의 모든 부조화를 흡수한 뒤, 흡수한 부조화 × 3의 위력으로 공격한다. MP 대신 부조화를 소모한다.',0,{acc:100,sc:'범위',absorbDis:1,mp:0,kn:'범위 공격'}),
@@ -59,12 +59,13 @@ cleanse=function(f){const had=_cl45(f)||!!f.jel;f.jel=0;f.jelC=0;f.jelA=0;return
 const _st45=st;
 st=function(f,k){let v=_st45(f,k);
  if(k==='atk'&&f.jelA>0)v*=Math.max(.3,1-.1*f.jelA);
+ if(f.ch&&f.ch.id==='jarrel'){const n=Math.floor((f.dis||0)/25);if(n>0){if(k==='spd')v/=1-.03*n;if(k==='def')v/=1-.05*n}}
  if(k==='spd'){if(f.cmdN)v+=1e6;if(f.jel)v-=2e6}
  return v};
 const _dk45=dKind;
 dKind=function(sk,team){if(sk&&(sk.cmd||sk.flee||sk.morph))return 'self';return _dk45(sk,team)};
 const _nb45=nextBattle;
-nextBattle=function(){if(run){run.stT=0;run.fled=false;run.fleeing=false}_nb45()};
+nextBattle=function(){if(run){run.stT=0;run.fled=false;run.fleeing=false;run.vDone=false}_nb45()};
 const _me45=makeEnemy;
 makeEnemy=function(w){
  const e=_me45(w);
@@ -139,12 +140,13 @@ function body(a,d,idx,ev){
  const n0=ev.length;
  _perf45(a,d,idx,ev);
  /* 부조화 부여 · 제거 (연속 공격 횟수당) */
- if(sk.disHit||sk.disCutSelf){
+ if(sk.disHit||sk.disCut){
   const mine=ev.slice(n0),n=hitsOn(mine,d);
   if(sk.disHit&&n>0&&d.hp>0)addDisG(d,sk.disHit*n,ev);
-  if(sk.disCutSelf&&n>0&&a.hp>0&&(a.dis||0)>0){
-   const b=a.dis;a.dis=Math.max(0,b-sk.disCutSelf*n);
-   evx(ev,`${a.ch.name} 부조화 ${a.dis}%`,a,'부조화 -'+(b-a.dis)+'%',{fx:{k:'up',c:'#8fd0b0'},sfx:'up'})}}}
+  if(sk.disCut&&n>0&&d.hp>0){
+   const key=Y(d)?'disY':'dis',b=d[key]||0;
+   if(b>0){d[key]=Math.max(0,b-sk.disCut*n);const c=b-d[key];
+    evx(ev,`${josa(d.ch.name,'은/는')} 부조화가 ${c}% 줄었다.`,d,'부조화 -'+c+'%',{fx:{k:'up',c:'#8fd0b0'},sfx:'up'})}}}}
 perform=function(a,d,idx,ev){
  if(run.fleeing)return;
  const prev=MC;MC=a;
@@ -155,7 +157,9 @@ perform=function(a,d,idx,ev){
  if(imm){sv={};STAT.forEach(k=>{sv[k]=d[k]===undefined?undefined:structuredClone(d[k])})}
  ys.forEach(y=>{y._r=y.disY||0;y.dis=0});
  const n0=ev.length,hp0=d?d.hp:0;
- try{body(a,d,idx,ev)}finally{MC=prev}
+ const yn=a.ch&&a.ch.id==='jarrel'&&sk?Math.floor((a.dis||0)/25):0,oacc=sk?sk.acc:undefined;
+ if(yn)sk.acc=(oacc!==undefined?oacc:(sk.t==='a'?95:100))+5*yn;
+ try{body(a,d,idx,ev)}finally{MC=prev;if(yn){if(oacc===undefined)delete sk.acc;else sk.acc=oacc}}
  /* 집행당할 자렐: 부조화는 1000%까지 별도로 쌓는다 */
  ys.forEach(y=>{
   const nm=y.ch.name;
@@ -263,6 +267,12 @@ winBattle=function(){
 const _db45=drawBattle;
 drawBattle=function(){
  const e=run&&run.enemy;
+ if(e&&e.ch.id==='verdi'&&!run.vDone&&run.party.some(f=>f.hp>0)){
+  run.vDone=true;run.dbl=true;
+  if(!run.enemy2||run.enemy2.ch.id!=='jourmungandr'){run.enemy2=mkForced('jourmungandr');run.enemy2.boss=false}
+  const b=e.boss;e.boss=false;
+  try{_db45()}finally{e.boss=b}
+  return}
  if(!(e&&Y(e)&&run.party.filter(f=>f.hp>0).length>=2))return _db45();
  run.dbl=true;const b=e.boss;e.boss=false;
  try{_db45()}finally{e.boss=b}
@@ -297,6 +307,46 @@ paintInfo=function(s,fl,popv){
       const m=c.querySelector('.brow.mr')||c.querySelector('.mpl');if(m)m.insertAdjacentElement('afterend',d)}
      d.textContent=`부조화 ${o.dY}%`}}})
  }catch(x){}};
+
+/* ---------- 베르디: 항상 요르문간드와 더블 배틀 (CPU) ---------- */
+const _pe45=pickEnemy;
+pickEnemy=function(R){if(run&&run.forceCh&&CHM[run.forceCh])return CHM[run.forceCh];return _pe45(R)};
+const mkForced=id=>{run.forceCh=id;try{return makeEnemy(run.wave)}finally{run.forceCh=null}};
+const _mf45=dMakeFoe2;
+dMakeFoe2=function(){let e=_mf45();for(let n=0;n<20&&e&&e.ch.id==='verdi';n++)e=_mf45();return e};
+
+/* ---------- 둔갑: 더블 배틀에서 필드 위 캐릭터 선택 ---------- */
+const _dc45=dblCmd;
+dblCmd=function(a){
+ if(!busy&&run&&run.dbl&&run.dcmd&&a&&a.type==='skill'&&a.i>=0){
+  const c=run.dcmd,slot=c.slots[c.k],F=slot===1?dB():dA();
+  const sk=F&&F.ch.sk[a.i];
+  if(sk&&sk.morph&&!(F.pend!==null&&F.pend!==undefined)){
+   const cand=[...dAllies(),...dFoes()].filter(f=>f.hp>0&&f!==F);
+   if(cand.length>1){run.dtgt={kind:'any1',a};paintMenu();return}
+   F.mpos=cand[0]?cand[0].pos:null;return dRec({type:'skill',i:a.i,tgt:null})}}
+ return _dc45(a)};
+const _dtg45=dblTarget;
+dblTarget=function(pos){
+ const t=run&&run.dtgt;
+ if(t&&t.kind==='any1'&&!busy){
+  const c=run.dcmd,slot=c.slots[c.k],F=slot===1?dB():dA();
+  F.mpos=pos;run.dtgt=null;return dRec({type:'skill',i:t.a.i,tgt:null})}
+ return _dtg45(pos)};
+const _pm45=paintMenu;
+paintMenu=function(){
+ _pm45();
+ try{
+  if(run&&run.dbl&&run.phase==='menu'&&run.dcmd&&run.dtgt&&run.dtgt.kind==='any1'){
+   const c=run.dcmd,slot=c.slots[c.k],F=slot===1?dB():dA();
+   ['p','q','e','f'].forEach(pos=>{const el=document.getElementById(pos+'C');if(el){el.classList.remove('tg');el.onclick=null}});
+   [...dAllies(),...dFoes()].filter(f=>f.hp>0&&f!==F).forEach(f=>{const el=document.getElementById(f.pos+'C');if(el){el.classList.add('tg');el.onclick=ev=>{ev.stopPropagation();dblTarget(f.pos)}}})}
+ }catch(x){}};
+const _do45=dOne;
+dOne=function(a,d,idx,ev){
+ const sk=idx<0?BASIC:a.ch.sk[idx];
+ if(sk&&sk.morph&&a.mpos){const t=[...dAllies(),...dFoes()].find(f=>f.pos===a.mpos&&f.hp>0&&f!==a);a.mpos=null;if(t)d=t}
+ return _do45(a,d,idx,ev)};
 
 /* ---------- 지역별 등장표 (☆ 스킬트리 ☆ 의 등장 지역 기준 · 같은 ★ 안에서는 모두 같은 확률) ---------- */
 const world=g=>[[45,{ids:g[4]}],[50,{ids:g[5]}],[5,{ids:g[6]}]];
