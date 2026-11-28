@@ -63,7 +63,7 @@ function rollRift(list,ev){
   if(f&&f.hp<=0&&f.ch.id==='otori'&&!f.sgRev){f.sgRev=1;if(Math.random()<.1)rift(f,ev)}})}
 
 /* ---------- 특수 필드에서 실패하는 스킬 ---------- */
-const FAIL={amir:[1],samael:[2],hyun:[2],seunga:[2],taotie:[1],chaos:[2],jarel:[2],kerma:[1,2],astel:[2],nephile:[2],sasin_ju:[2]};
+const FAIL={amir:[1],samael:[2],hyun:[2],seunga:[2],taotie:[1],chaos:[2],jarrel:[2],kerma:[1,2],astel:[2],nephile:[2],sasin_ju:[2]};
 const STAT=['dot','psn','conf','confAge','shock','shockT','stun','seal','sealAge','love','loveAge','d','dT','frz','frzAge','ice','petri','petriAge','petriSlow','sloth','slothAge','rage','rageAge','slowStk','slowT','curseT','curseDisT','curseDisP'];
 const STXT=/중독되었다|감전되었다|혼란에 빠졌다|기절했다|지속 피해를 입는다|빙결|돌로|봉인되었다|싸울 마음을 잃었다|공격력 하락|공방 하락|나태|분노/;
 
