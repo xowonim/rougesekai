@@ -6,13 +6,15 @@ const live=()=>[...new Set([...(run.party||[]),run.enemy,run.enemy2,run.eA].filt
 
 /* ---------- 스킬 데이터 ---------- */
 const O=CHM.otori;
+/* ③ · ④ 공통 MP 소모량 (일반 스킬 최대치 32보다 높게) */
+const SKMP=45;
 O.sk[0].p=35;O.sk[0].kn='단일 공격';
 O.sk[0].d='주변의 불도깨비를 투척한다. 2~5회 연속으로 공격한다. 火 · 水에게는 약하고 木 · 金에게는 강하다.';
 /* ③은 아낙 지역 사용 제한 목록(fix31)이 같은 객체를 가리키므로 객체 자체를 그대로 두고 내용만 바꾼다 */
 (function(){
- const o=O.sk[2],mp=o.mp,n=B('공간 조작','차원 속의 다른 지역으로 즉시 이동한다. 같은 차원 안에서만 이동할 수 있다.',0,{acc:100,space:1,noTgt:1,kn:'필드 변화',aiCond:f=>!f.spaceUsed});
- Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n);if(mp!==undefined)o.mp=mp})();
-const SK4=A('규율의 시선','‘규율’의 시선이 모든 것을 내려다본다.',150,{acc:100,sc:'범위',mp:35,sg4:1,kn:'범위 공격'});
+ const o=O.sk[2],n=B('공간 조작','차원 속의 다른 지역으로 즉시 이동한다. 같은 차원 안에서만 이동할 수 있다.',0,{acc:100,space:1,noTgt:1,kn:'필드 변화',aiCond:f=>!f.spaceUsed});
+ Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n);o.mp=SKMP})();
+const SK4=A('규율의 시선','‘규율’의 시선이 모든 것을 내려다본다.',150,{acc:100,sc:'범위',mp:SKMP,sg4:1,kn:'범위 공격'});
 
 /* ---------- 특수 필드: 스테인드글라스 ---------- */
 const css=document.createElement('style');
@@ -53,6 +55,8 @@ function rift(f,ev){
  if(!f.ch0)f.ch0=f.ch;
  f.ch=Object.assign({},f.ch0,{sk:[f.ch0.sk[0],f.ch0.sk[1],SK4]});
  run.sg=true;
+ /* 시간 조작의 기록은 특수 필드가 열린 시점부터 다시 쌓는다 */
+ run.hist=null;
  evx(ev,`${f.ch.name}의 시공간의 균열. 특수 필드가 펼쳐졌다.`,f,'시공간의 균열',{cls:'tx heal',fx:{k:'heal',c:'#e0b43a'},sfx:'up',d:1100})}
 function rollRift(list,ev){
  list.forEach(f=>{
