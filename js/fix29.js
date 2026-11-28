@@ -98,7 +98,7 @@ function body(a,d,idx,ev){
  const mine=ev.slice(n0);
  const cast=mine.some(e=>e.t===`${a.ch.name}의 ${sk.n}`);
  const landed=mine.some(e=>typeof e.t==='string'&&(e.t.startsWith(`${d.ch.name}에게 `)||e.t.includes('싸울 마음이 없다')));
- if(sk.frost&&cast&&a.hp>0){
+ if(sk.frost&&cast&&landed&&a.hp>0){
   a.frost=(a.frost||0)+sk.frost;
   evx(ev,`${a.ch.name} 서리 ${a.frost}개`,a,'서리 '+a.frost,{fx:{k:'up',c:'#9ad0f0'},sfx:'up'})}
  if(sk.disCut&&landed&&d.hp>0&&(d.dis||0)>0){
