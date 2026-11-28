@@ -1,23 +1,27 @@
-/* 41차 수정: 지역(맵) 전환 시 전환 연출 후 다음 전투 스테이지 표시 */
+/* 41차 수정: 지역(맵) 전환 시 이전 장면에서 새 장면으로 디졸브 */
 (function(){
 const s=document.createElement('style');
-s.textContent=`#trn{position:absolute;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;animation:trnb 2.1s ease forwards}
-#trn span{font-size:2em;font-weight:200;letter-spacing:.3em;padding-left:.3em;color:#f2f2f0;animation:trnt 2.1s ease forwards}
-@keyframes trnb{0%,62%{opacity:1}100%{opacity:0}}
-@keyframes trnt{0%{opacity:0}22%,58%{opacity:1}74%,100%{opacity:0}}`;
+s.textContent=`#trn{position:absolute;inset:0;z-index:300;pointer-events:none;overflow:hidden;animation:trnb 1.4s ease-in-out forwards}
+#trn *{animation:none!important;transition:none!important}
+@keyframes trnb{0%,10%{opacity:1}100%{opacity:0}}`;
 document.head.appendChild(s);
-function show(name){
- const g=document.getElementById('screen')||document.getElementById('game');if(!g)return;
+/* 이전 맵 장면을 저장해 두었다가, 새 맵 위에 겹쳐 서서히 사라지게 한다 (디졸브) */
+let last='';
+function dissolve(){
+ const g=document.getElementById('screen');if(!g||!last)return;
  const o=document.getElementById('trn');if(o)o.remove();
- const d=document.createElement('div');d.id='trn';d.innerHTML=`<span></span>`;d.firstChild.textContent=name;
- g.appendChild(d);setTimeout(()=>{if(d.parentNode)d.remove()},2200)}
+ const d=document.createElement('div');d.id='trn';d.innerHTML=last;
+ d.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ g.appendChild(d);setTimeout(()=>{if(d.parentNode)d.remove()},1500)}
 const _pm41=paintMenu;
 paintMenu=function(){
+ const before=last;
  _pm41.apply(this,arguments);
  try{
   if(run&&run.phase==='menu'&&run.sub==='cmd'&&run.wave!==run.trnW){
    run.trnW=run.wave;
-   if(run.trnR&&run.region&&run.region!==run.trnR){const R=typeof REG!=='undefined'&&REG[run.region];if(R&&R.name)show(R.name)}
+   if(run.trnR&&run.region&&run.region!==run.trnR)dissolve();
    run.trnR=run.region}
+  if(run&&run.phase==='menu'){const g=document.getElementById('screen');if(g&&!document.getElementById('trn'))last=g.innerHTML}
  }catch(e){}};
 })();
