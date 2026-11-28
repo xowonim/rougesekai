@@ -4,7 +4,7 @@ const S44=f=>(run&&run.dbl)?(f.pos||f.side):f.side;
 const evx=(ev,t,f,v,o)=>{o=o||{};ev.push({t,s:snap(),raw:true,pop:v!==undefined?{side:S44(f),v,cls:o.cls||'tx'}:undefined,fx:o.fx?{side:S44(f),...o.fx}:undefined,sfx:o.sfx,d:o.d})};
 const live=()=>[...new Set([...(run.party||[]),run.enemy,run.enemy2,run.eA].filter(Boolean))];
 const fieldList=()=>run.dbl?[...dAllies(),...dFoes()]:[run.party[run.active],run.enemy].filter(Boolean);
-const total=()=>fieldList().filter(f=>f&&f.hp>0).reduce((s,f)=>s+(f.dis||0),0);
+const total=()=>fieldList().filter(f=>f&&f.hp>0).reduce((s,f)=>s+(f.dis||0)+(f.disY||0),0);
 
 /* ---------- 스킬 데이터 ---------- */
 const J=CHM.jarrel||CHM.jarel;
@@ -32,7 +32,7 @@ perform=function(a,d,idx,ev){
   if(first&&t>0){
    const mine=ev.slice(n0),ci=mine.findIndex(e=>e.t===`${a.ch.name}의 ${sk.n}`),fail=mine.some(e=>typeof e.t==='string'&&e.t.includes('가로막혀'));
    if(ci>=0&&!fail){
-    fieldList().forEach(f=>{f.dis=0});
+    fieldList().forEach(f=>{f.dis=0;f.disY=0});
     ev.splice(n0+ci+1,0,{t:`${josa(a.ch.name,'은/는')} 필드의 부조화를 모두 흡수했다. (${t}%)`,s:mine[ci].s,raw:true,pop:{side:S44(a),v:'흡수 '+t+'%',cls:'tx'},fx:{side:S44(a),k:'down',c:'#8a6fb8'},sfx:'down',d:700})}}
   return}
  _perf44(a,d,idx,ev);

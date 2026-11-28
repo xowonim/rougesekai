@@ -11,7 +11,10 @@ CHM.ruihu=CHM.luihu;
 /* 자렐: 이미지·저장 ID를 jarrel로 변경 (예전 ID jarel은 별칭으로 유지) */
 (function(){const c=CHM.jarel;if(!c)return;c.id='jarrel';CHM.jarrel=c;
  MAPS.forEach(m=>{m.pool=m.pool.map(x=>x==='jarel'?'jarrel':x);if(m.boss==='jarel')m.boss='jarrel'})})();
-(function(){const KEY='kamisekai_rogue_v2',ALIAS={luihu:'ruihu',honton:'chaos',merhen:'marchen',anak:'anax',hwanhui:'hwanhee',jeong:'jung',ganghyeon:'hyun',seungah:'seunga',taote:'taotie',hana:'hannah',jarel:'jarrel'};
+/* 베르디 · 요르문간드 · 하티·예르모: 이미지·저장 ID를 verdi / jourmungandr / hatiyermo로 변경 (예전 ID는 별칭으로 유지) */
+[['berdi','verdi'],['yormungand','jourmungandr'],['hati','hatiyermo']].forEach(function(p){const o=p[0],n=p[1],c=CHM[o];if(!c)return;c.id=n;CHM[n]=c;
+ MAPS.forEach(m=>{m.pool=m.pool.map(x=>x===o?n:x);if(m.boss===o)m.boss=n})});
+(function(){const KEY='kamisekai_rogue_v2',ALIAS={luihu:'ruihu',honton:'chaos',merhen:'marchen',anak:'anax',hwanhui:'hwanhee',jeong:'jung',ganghyeon:'hyun',seungah:'seunga',taote:'taotie',hana:'hannah',jarel:'jarrel',berdi:'verdi',yormungand:'jourmungandr',hati:'hatiyermo'};
  try{const raw=localStorage.getItem(KEY);if(!raw)return;
   const o=JSON.parse(raw);if(!o||typeof o!=='object')return;
   try{const b=JSON.parse(localStorage.getItem(KEY+'_bak')||'null'),n=x=>x&&x.chars?Object.keys(x.chars).length+Object.keys(x.hold||{}).length:0;
