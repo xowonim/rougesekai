@@ -131,7 +131,7 @@ function body(a,d,idx,ev){
  if(!sk)return _perf45(a,d,idx,ev);
  /* 질투 7: 공격할 수 없다 */
  if(a.jel&&(a.jelC||0)>=7&&sk.t==='a'&&!(a.stun>0)&&!(a.pend!==null&&a.pend!==undefined)&&!(a.rest>0)){
-  evx(ev,`${josa(a.ch.name,'은/는')} 은화 7개에 짓눈려 공격할 수 없다.`,a,'공격 불가',{sfx:'miss'});return}
+  evx(ev,`${josa(a.ch.name,'은/는')} 은화 7개에 짓눌려 공격할 수 없다.`,a,'공격 불가',{sfx:'miss'});return}
  /* 지휘 */
  if(sk.cmd){
   const r=castOnly(a,d,idx,ev,sk);
@@ -291,7 +291,7 @@ winBattle=function(){
  if(run.fled){
   run.fled=false;run.fleeing=false;
   run.phase='fleeing';
-  dlgShow([{html:`앞, ${dlgName(run.fleeName||'하티','ly')}가 도망칬다!`}],()=>{run.wave++;nextBattle()});
+  dlgShow([{html:`앗, ${dlgName(run.fleeName||'하티','ly')}가 도망쳤다!`}],()=>{run.wave++;nextBattle()});
   return}
  run.inWin45=true;
  try{return _wb45.apply(this,arguments)}finally{
@@ -303,7 +303,7 @@ addExp=function(id,amt){
  if(run&&run.inWin45){const f=(run.party||[]).find(x=>x.ch.id===id);if(f&&f.hp<=0)return}
  return _ax45(id,amt)};
 
-/* ---------- 집행당할 자렐: 2대 1 전투 ---------- */
+/* ---------- 집행당할 자렐: 2대1 전투 ---------- */
 const _db45=drawBattle;
 drawBattle=function(){
  const e=run&&run.enemy;
