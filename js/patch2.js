@@ -10,6 +10,6 @@ bkSvg=function(k){if(k[0]!=='l')return _bkSvg(k);
   [9.5,13.5,17.5,21.5].forEach(y=>g+=`<circle cx="20.6" cy="${y}" r=".95" fill="#f0e2ae"/>`);
   g+=`<line x1="20.6" y1="9.5" x2="20.6" y2="21.5" stroke="#f0e2ae" stroke-width=".5" opacity=".6"/>`}
  return `<svg class="si" viewBox="0 0 32 32">${g}</svg>`};
-(function(){const st=document.createElement('style');st.textContent='.banner{top:14%;bottom:38%}.pbtns{left:24%;right:24%;bottom:26%}.pbtns button{padding:.5em 1em;font-size:.9em}.sf .c small{white-space:normal;word-break:keep-all}';document.head.appendChild(st);
+(function(){const st=document.createElement('style');st.textContent='.banner{top:14%;bottom:38%}.pbtns{left:24%;right:24%;bottom:26%}.pbtns button{padding:.5em 1em;font-size:.9em}.sf .c small{white-space:normal;word-break:keep-all;font-size:.6em}.sf .r{font-size:.6em}';document.head.appendChild(st);
  const l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href='img/favicon.svg?v='+Date.now();document.head.appendChild(l);
  ['gacha','skills','fix6','fix7','fix8','fix9','fix10','fix11','fix12','fix13','fix14','fix15','fix16','fix17','fix18','fix19','fix20','fix21','fix22','fix23','fix24','fix25','fix26','fix27','fix28','fix29','fix30','fix31','fix32','fix33','fix34','fix35','fix36','fix37','fix38','fix39','fix40','fix41','fix42','fix43','fix44','fix45'].forEach(n=>{const s=document.createElement('script');s.async=false;s.src='js/'+n+'.js?t='+Date.now();document.body.appendChild(s)})})();
