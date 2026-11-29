@@ -324,7 +324,7 @@ drawBattle=function(){
 
 /* ---------- 상태 표시 ---------- */
 const EYE45='<svg viewBox="0 0 24 14" style="width:1.6em;height:.95em;display:block"><path d="M1 7C5 1 19 1 23 7 19 13 5 13 1 7z" fill="#0b0b0b" stroke="#e6e6e6" stroke-width="1"/><circle cx="12" cy="7" r="3.8" fill="#d41818"/><circle cx="12" cy="7" r="1.4" fill="#000"/></svg>';
-const ICE45='<svg viewBox="0 0 24 24" style="width:1.2em;height:1.2em;display:block"><path d="M12 12L12.0 2.0M12 12L3.3 7.0M12 12L3.3 17.0M12 12L12.0 22.0M12 12L20.7 17.0M12 12L20.7 7.0M12.0 5.6L14.6 3.4M12.0 5.6L9.4 3.4M6.5 8.8L5.9 5.5M6.5 8.8L3.3 10.0M6.5 15.2L3.3 14.0M6.5 15.2L5.9 18.5M12.0 18.4L9.4 20.6M12.0 18.4L14.6 20.6M17.5 15.2L18.1 18.5M17.5 15.2L20.7 14.0M17.5 8.8L20.7 10.0M17.5 8.8L18.1 5.5" fill="none" stroke="#9fdcf5" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#e8f8ff"/></svg>';
+const ICE45='<svg viewBox="0 0 24 24" style="width:1.2em;height:1.2em;display:block"><path d="M12.0 10.4L9.9 8.4L12.0 1.5L14.1 8.4ZM10.6 11.2L7.8 12.0L2.9 6.8L9.9 8.4ZM10.6 12.8L9.9 15.6L2.9 17.2L7.8 12.0ZM12.0 13.6L14.1 15.6L12.0 22.5L9.9 15.6ZM13.4 12.8L16.2 12.0L21.1 17.3L14.1 15.6ZM13.4 11.2L14.1 8.4L21.1 6.8L16.2 12.0Z" fill="#b9e6f8" fill-opacity=".55" stroke="#7cc8ea" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.7" fill="#f1fbff"/></svg>';
 const _st=document.createElement('style');_st.textContent='.cnt{display:none;align-items:center;gap:.5em;flex-wrap:wrap;margin-top:.3em;min-height:1.1em}.cnt .eyes{display:inline-flex;align-items:center;gap:.2em}';document.head.appendChild(_st);
 const _snap45=snap;
 snap=function(){
