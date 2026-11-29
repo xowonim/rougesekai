@@ -105,7 +105,7 @@ drawBattle=function(){
    run.note=`${REG.anak.name}.  ${REG.anak.tip}  아낙이 앞을 가로막는다.`;
    run.dlgSeen=w+':anax';
    _db51();
-   dlgShow([{html:`아뛿싸! ${dlgName('타로','g')}에 의해 음양오행의 신, ${dlgName('아낙','g')}이 있는 차원에 오게 되었다!`}])});
+   dlgShow([{html:`아뿔싸! ${dlgName('타로','g')}에 의해 음양오행의 신, ${dlgName('아낙','g')}이 있는 차원에 오게 되었다!`}])});
   return}
  return _db51.apply(this,arguments)};
 })();
