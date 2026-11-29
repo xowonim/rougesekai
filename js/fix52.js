@@ -14,6 +14,11 @@ paintMenu=function(){
   const P=cur();if(!P)return;
   cards.innerHTML=P.ch.sk.map((s,i)=>`<button class="sc" onclick="act(${i})">${skFace(P.ch,i,s,slv(P,i),(P.seal===i)?' · 봉인':'',true)}</button>`).join('')
  }catch(e){}};
+const _pev52=playEvents;
+playEvents=function(ev,done){
+ try{ev.forEach(e=>{
+  if(typeof e.t==='string'&&e.fx&&e.fx.k==='down'&&/ (지속 피해|중독|석화 피해|빙결 피해|저주 피해|눈보라|반동) \d+$/.test(e.t))e.fx=null})}catch(x){}
+ return _pev52(ev,done)};
 const _act52=act;
 act=function(i){
  try{
