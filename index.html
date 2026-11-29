@@ -9,7 +9,9 @@
 <script>document.write('<link rel="stylesheet" href="css/style.css?t='+Date.now()+'">')</script>
 </head>
 <body>
+<div id="ldc" style="position:fixed;inset:0;z-index:99999;background:#050609"></div>
 <div id="game"><div id="screen"></div></div>
 <script>['data','pre','game','patch','patch2'].forEach(function(n){document.write('<script src="js/'+n+'.js?t='+Date.now()+'"><\/script>')})</script>
+<script>setTimeout(function(){var c=document.getElementById('ldc');if(c)c.remove()},15000)</script>
 </body>
 </html>
